@@ -283,17 +283,6 @@
         <groupId>org.cyclonedx</groupId>
         <artifactId>cyclonedx-maven-plugin</artifactId>
       </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-checkstyle-plugin</artifactId>
-        <version>3.6.0</version> <!-- Use your current version -->
-        <configuration>
-          <excludes>**/.m2/**</excludes>
-          <!-- Optional: prevent scanning non-source directories -->
-          <includeResources>false</includeResources>
-          <includeTestResources>false</includeTestResources>
-        </configuration>
-      </plugin>
     </plugins>
   </build>
   <licenses>
@@ -378,9 +367,13 @@
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-checkstyle-plugin</artifactId>
                         <versionRange>[1,)</versionRange>
+                        <configuration>
+                          <configLocation>checkstyle.xml</configLocation>
+                        </configuration>
                         <goals>
                           <goal>check</goal>
                         </goals>
+                        <phase>validate</phase>
                       </pluginExecutionFilter>
                       <action>
                         <ignore></ignore>
